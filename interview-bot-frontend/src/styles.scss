@@ -1,0 +1,63 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+	color-scheme: dark;
+	--bg-a: #07111d;
+	--bg-b: #0c2339;
+	--bg-c: #132840;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+html,
+body {
+	margin: 0;
+	min-height: 100%;
+}
+
+body {
+	font-family: 'Space Grotesk', sans-serif;
+	background:
+		radial-gradient(circle at 18% 10%, rgba(0, 179, 164, 0.22), transparent 28%),
+		radial-gradient(circle at 85% 12%, rgba(255, 194, 71, 0.2), transparent 30%),
+		radial-gradient(circle at 70% 88%, rgba(244, 95, 52, 0.18), transparent 33%),
+		linear-gradient(150deg, var(--bg-a), var(--bg-b) 48%, var(--bg-c));
+	color: #e8f3ff;
+}
+
+body::before {
+	content: '';
+	position: fixed;
+	inset: 0;
+	pointer-events: none;
+	background-image: linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+		linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+	background-size: 32px 32px;
+	mask-image: radial-gradient(circle at center, black, transparent 75%);
+}
+
+.reveal-up {
+	animation: reveal-up 520ms ease both;
+}
+
+.delay-1 {
+	animation-delay: 110ms;
+}
+
+.delay-2 {
+	animation-delay: 220ms;
+}
+
+@keyframes reveal-up {
+	from {
+		transform: translateY(14px);
+		opacity: 0;
+	}
+
+	to {
+		transform: translateY(0);
+		opacity: 1;
+	}
+}
